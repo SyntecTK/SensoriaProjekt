@@ -110,10 +110,18 @@ public class GameManager : MonoBehaviour
     IEnumerator RoundTimer()
     {
         remainingTime = roundTimeInSeconds;
+        bool sirenStarted = false;
 
         while (remainingTime > 0)
         {
             remainingTime -= Time.deltaTime;
+
+            if (!sirenStarted && remainingTime <= 20f)
+            {
+                sirenStarted = true;
+                EventManager.SirenStart();
+            }
+
             yield return null;
         }
 

@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Audio;
 
@@ -7,12 +8,15 @@ public class AudioManager : MonoBehaviour
     private const float MutedVolume = -80f;
 
     [SerializeField] private AudioMixer gameMixer;
+    [SerializeField] private AudioSource sirenSource;
+    [SerializeField, Min(0f)] private float sirenFadeInDuration = 2f;
 
     private void OnEnable()
     {
         EventManager.OnIntroEnded += StartBGM;
         EventManager.OnRoundStarted += UnmuteSFX;
         EventManager.OnGameEnd += MuteSFX;
+        EventManager.OnSirenStart += FadeInSiren;
     }
 
     private void OnDisable()
@@ -20,6 +24,7 @@ public class AudioManager : MonoBehaviour
         EventManager.OnIntroEnded -= StartBGM;
         EventManager.OnRoundStarted -= UnmuteSFX;
         EventManager.OnGameEnd -= MuteSFX;
+        EventManager.OnSirenStart -= FadeInSiren;
     }
 
     private void OnDestroy()
@@ -35,6 +40,40 @@ public class AudioManager : MonoBehaviour
         {
             audioSource.Play();
         }
+    }
+
+    private void FadeInSiren()
+    {
+        if (sirenSource == null)
+        {
+            Debug.LogWarning("Siren AudioSource is not assigned.", this);
+            return;
+        }
+
+        StartCoroutine(FadeInSirenRoutine());
+    }
+
+    private IEnumerator FadeInSirenRoutine()
+    {
+        float targetVolume = sirenSource.volume;
+        sirenSource.volume = 0f;
+        sirenSource.Play();
+
+        if (sirenFadeInDuration <= 0f)
+        {
+            sirenSource.volume = targetVolume;
+            yield break;
+        }
+
+        float elapsedTime = 0f;
+        while (elapsedTime < sirenFadeInDuration)
+        {
+            elapsedTime += Time.unscaledDeltaTime;
+            sirenSource.volume = Mathf.Lerp(0f, targetVolume, elapsedTime / sirenFadeInDuration);
+            yield return null;
+        }
+
+        sirenSource.volume = targetVolume;
     }
 
     private void MuteSFX()

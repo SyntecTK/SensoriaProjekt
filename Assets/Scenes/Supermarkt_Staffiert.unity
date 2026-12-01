@@ -38374,7 +38374,7 @@ AudioSource:
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
@@ -39508,6 +39508,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
   gameMixer: {fileID: 0}
+  sirenSource: {fileID: 1536264079}
+  sirenFadeInDuration: 2
 --- !u!1001 &1565407400
 PrefabInstance:
   m_ObjectHideFlags: 0
