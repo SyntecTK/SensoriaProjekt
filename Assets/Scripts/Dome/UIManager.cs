@@ -13,6 +13,7 @@ public class UIManager : MonoBehaviour
     [Header("Gameplay UI")]
     [SerializeField] private TMP_Text timerTXT;
     [SerializeField] private TMP_Text collectiblesTXT;
+    [SerializeField] private TMP_Text mayhemScoreTXT;
 
     [Header("Gameplay Stickers")]
     [SerializeField] private Image stickerImage;
@@ -23,6 +24,7 @@ public class UIManager : MonoBehaviour
     [Header("Screens")]
     [SerializeField] private GameObject gameEndScreen;
     [SerializeField] private TMP_Text resultTXT;
+    [SerializeField] private TMP_Text mayhemScoreEndTXT;
     [SerializeField] private Image[] endStickerImages;
     [SerializeField] private Sprite[] endStickerSprites;
     [SerializeField] private float endStickerSizeMultiplier = 1f;
@@ -49,6 +51,7 @@ public class UIManager : MonoBehaviour
         EventManager.OnCollectibleCollected += StickerPopUp;
         EventManager.OnRoundStarted += StartIntro;
         EventManager.OnGameEnd += HandleGameEnd;
+        EventManager.OnMayhemScoreChanged += HandleMayhemScoreChanged;
     }
     
     void OnDisable()
@@ -57,6 +60,7 @@ public class UIManager : MonoBehaviour
         EventManager.OnCollectibleCollected -= StickerPopUp;
         EventManager.OnRoundStarted -= StartIntro;
         EventManager.OnGameEnd -= HandleGameEnd;
+        EventManager.OnMayhemScoreChanged -= HandleMayhemScoreChanged;
     }
 
     void Update()
@@ -68,6 +72,7 @@ public class UIManager : MonoBehaviour
     {
         gameEndScreen.SetActive(true);
         resultTXT.text = $"You saved {GameManager.Instance.CurrentCollectibles} homies!";
+        mayhemScoreEndTXT.text = $"Mayhem Score: {GameManager.Instance.GetMayhemScore()}";
 
         if (stickerCoroutine != null)
         {
@@ -88,7 +93,11 @@ public class UIManager : MonoBehaviour
         timerTXT.text = $"{remainingSeconds / 60:00}:{remainingSeconds % 60:00}";
         collectiblesTXT.text = GameManager.Instance.CurrentCollectibles.ToString("D3");
     }
-
+    private void HandleMayhemScoreChanged()
+    {
+        mayhemScoreTXT.text = GameManager.Instance.GetMayhemScore();
+        UpdateUI();
+    }
     private void StickerPopUp()
     {
         if (stickerSprites == null || stickerSprites.Length == 0) return;

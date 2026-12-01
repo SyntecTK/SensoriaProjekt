@@ -35,6 +35,7 @@ public class ShelfBehaviour : MonoBehaviour
         {
             boosted = true;
             Debug.Log("Player collided with shelf");
+            GameManager.Instance.IncreaseMayhemScore(10);
             BoostItems();
         }
     }

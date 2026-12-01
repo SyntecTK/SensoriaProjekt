@@ -125,7 +125,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -197166695143884392, guid: e99708f9858a3544290223606ab2242f, type: 3}
 --- !u!114 &21556595952717253

@@ -29,6 +29,8 @@ public class GameManager : MonoBehaviour
     private float remainingTime;
     private readonly Dictionary<Rigidbody, bool> originalKinematicStates = new Dictionary<Rigidbody, bool>();
 
+    private int mayhemScore = 0;
+
     private void OnEnable()
     {
         EventManager.OnIntroEnded += StartRoundTimer;
@@ -92,6 +94,17 @@ public class GameManager : MonoBehaviour
             }
         }
         originalKinematicStates.Clear();
+    }
+
+    public void IncreaseMayhemScore(int value)
+    {
+        mayhemScore += value;
+        EventManager.MayhemScoreChanged();
+    }
+
+    public string GetMayhemScore()
+    {
+        return mayhemScore.ToString();
     }
 
     IEnumerator RoundTimer()
