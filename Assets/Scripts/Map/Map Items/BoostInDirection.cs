@@ -24,7 +24,7 @@ public class BoostInDirection : MonoBehaviour
             return;
         }
 
-        shelfBehaviour.HandlePlayerImpact();
+        if (shelfBehaviour != null) shelfBehaviour.HandlePlayerImpact();
 
         Rigidbody rb = other.GetComponent<Rigidbody>();
 
