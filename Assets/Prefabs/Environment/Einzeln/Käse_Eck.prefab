@@ -60,6 +60,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: "K\xE4se_Eck"
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: fd2620c79a3cd2a498de8d0aa5d250df, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
