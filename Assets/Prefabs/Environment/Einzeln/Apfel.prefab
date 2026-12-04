@@ -86,6 +86,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f72d577376825ae479cbaffa6303329e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3981736072331374898}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f72d577376825ae479cbaffa6303329e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -5143054990300049983}
   m_SourcePrefab: {fileID: 100100000, guid: f72d577376825ae479cbaffa6303329e, type: 3}
 --- !u!1 &5437198642052161882 stripped
 GameObject:
@@ -111,8 +114,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.39923215, y: 0.37665835, z: 0.40182444}
-  m_Center: {x: 0.02672492, y: 0.18832918, z: 0.012838706}
+  m_Size: {x: 0.32341176, y: 0.26355243, z: 0.32044676}
+  m_Center: {x: 0.013091415, y: 0.20470631, z: 0.0039573163}
 --- !u!54 &3981736072331374898
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -140,3 +143,16 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &-5143054990300049983
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5437198642052161882}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b46f0109aec231e438cf0ba45322f321, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Destructible
+  shards: {fileID: 376068494902289997, guid: 7d9a938aad3570a4b93dc5f29c03b128, type: 3}

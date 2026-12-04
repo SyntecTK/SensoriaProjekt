@@ -78,6 +78,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 686ec38c259acde4d81c36b3c7d8fa43, type: 3}
       insertIndex: -1
       addedObject: {fileID: -4280554740018210909}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 686ec38c259acde4d81c36b3c7d8fa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -2652494977269020381}
   m_SourcePrefab: {fileID: 100100000, guid: 686ec38c259acde4d81c36b3c7d8fa43, type: 3}
 --- !u!1 &58650314279938550 stripped
 GameObject:
@@ -132,3 +135,16 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &-2652494977269020381
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 58650314279938550}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b46f0109aec231e438cf0ba45322f321, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Destructible
+  shards: {fileID: 4679181210388164223, guid: badb2222327d0a24e82259cab45ae839, type: 3}
