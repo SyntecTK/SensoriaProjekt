@@ -7,9 +7,25 @@ public class BoostInDirection : MonoBehaviour
     [SerializeField] private bool oneDirectional = false, cancelsMomentum = false;
     [SerializeField] private float cooldown = 0.5f;
     private bool canBoost = true;
+    [SerializeField] private ShelfBehaviour shelfBehaviour;
+
+    private void Awake()
+    {
+        if (shelfBehaviour == null)
+        {
+            shelfBehaviour = GetComponentInParent<ShelfBehaviour>();
+        }
+    }
 
     private void OnTriggerEnter(Collider other)
     {
+        if (!other.gameObject.CompareTag("Player"))
+        {
+            return;
+        }
+
+        shelfBehaviour.HandlePlayerImpact();
+
         Rigidbody rb = other.GetComponent<Rigidbody>();
 
         if (rb != null && canBoost)

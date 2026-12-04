@@ -20,12 +20,21 @@ public class ShelfBehaviour : MonoBehaviour
 
     private void BoostItems()
     {
-        foreach(Rigidbody rb in shelfItems)
+        var parentRb = GetComponent<Rigidbody>();
+        if (parentRb != null)
+        {
+            parentRb.isKinematic = false;
+            parentRb.AddForce(
+            parentRb.transform.right * boostForce * 5f + parentRb.transform.up * boostForce,
+            ForceMode.Impulse);
+        }
+
+        foreach (Rigidbody rb in shelfItems)
         {
             rb.isKinematic = false;
             rb.AddForce(
-                rb.transform.right * boostForce * 5f + rb.transform.up * boostForce,
-                ForceMode.Impulse);
+            rb.transform.right * boostForce * 5f + rb.transform.up * boostForce,
+            ForceMode.Impulse);
         }
     }
 
@@ -33,10 +42,22 @@ public class ShelfBehaviour : MonoBehaviour
     {
         if(collision.gameObject.CompareTag("Player") && !boosted)
         {
-            boosted = true;
-            Debug.Log("Player collided with shelf");
-            GameManager.Instance.IncreaseMayhemScore(10);
-            BoostItems();
+            HandlePlayerImpact();
         }
+    }
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player") && !boosted)
+        {
+            HandlePlayerImpact();
+        }
+    }
+
+    public void HandlePlayerImpact()
+    {
+        boosted = true;
+        Debug.Log("Player collided with shelf");
+        GameManager.Instance.IncreaseMayhemScore(10);
+        BoostItems();
     }
 }
