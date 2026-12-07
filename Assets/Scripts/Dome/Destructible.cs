@@ -33,7 +33,7 @@ public class Destructible : MonoBehaviour
 
     private void Destruct()
     {
-        audioSource.clip = audioClips[Random.Range(0, audioClips.Count)];
+        audioSource.clip = audioClips[Random.Range(0, audioClips.Count -1)];
         audioSource.Play();
         var parentShelf = transform.parent?.GetComponent<ShelfBehaviour>();
         if (parentShelf != null)
@@ -117,7 +117,7 @@ public class Destructible : MonoBehaviour
     {
         ParticleSystem.MainModule mainModule = particleSystem.main;
         
-        Debug.Log($"Particle Color Mode: {mainModule.startColor.mode}");
+        //Debug.Log($"Particle Color Mode: {mainModule.startColor.mode}");
         
         if (mainModule.startColor.mode == ParticleSystemGradientMode.Color)
         {
