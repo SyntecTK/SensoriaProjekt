@@ -20,7 +20,7 @@ public class SimpleRailGrind : MonoBehaviour, IReferenceRigidbody, ISimulateable
     {
         if (IsGrinding)
         {
-            PhysicsRigidbody.AddForce(railDirection * grindBoostForce, ForceMode.Acceleration);
+            PhysicsRigidbody.AddForce(railDirection.normalized * grindBoostForce, ForceMode.Acceleration);
         }
     }
 }
