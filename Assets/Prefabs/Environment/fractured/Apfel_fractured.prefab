@@ -68,6 +68,9 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 465edcd936cc11a49a5b9d78f8504938, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 13978756093173840}
     - targetCorrespondingSourceObject: {fileID: 4746715548338137536, guid: 465edcd936cc11a49a5b9d78f8504938, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5057117274985187279}
@@ -159,6 +162,24 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 916739196765421847}
   m_SourcePrefab: {fileID: 100100000, guid: 465edcd936cc11a49a5b9d78f8504938, type: 3}
+--- !u!1 &376068494902289997 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 465edcd936cc11a49a5b9d78f8504938, type: 3}
+  m_PrefabInstance: {fileID: 718739328038132508}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &13978756093173840
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 376068494902289997}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c4eb2b8702157446bba30e24a5fd041, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DestroyAfterTime
+  destroyTime: 3.5
 --- !u!1 &1215122678678952124 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -7411374403717512288, guid: 465edcd936cc11a49a5b9d78f8504938, type: 3}

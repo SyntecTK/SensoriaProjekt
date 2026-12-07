@@ -152,7 +152,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ab9fa283014a45d4fbd0a497c80ed15d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfBehaviour
-  boostForce: 10
+  boostForce: 4
 --- !u!65 &6396020515420337443
 BoxCollider:
   m_ObjectHideFlags: 0

@@ -36,6 +36,9 @@ public class ShelfBehaviour : MonoBehaviour
             rb.AddForce(
             rb.transform.right * boostForce * 5f + rb.transform.up * boostForce,
             ForceMode.Impulse);
+
+            var destructible = rb.transform.GetComponent<Destructible>();
+            if (destructible != null) destructible.IsBoosted = true;
         }
 
         shelfItems.Clear();

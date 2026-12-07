@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class Destructible : MonoBehaviour
 {
+    public bool IsBoosted { get; set; } = false;
+
     [SerializeField] private GameObject shards;
     [SerializeField] private GameObject shardsInstance;
     [SerializeField] private ParticleSystem splashParticles;
@@ -29,6 +31,8 @@ public class Destructible : MonoBehaviour
                 splashInstance.Play();
             }
             
+            Vector3 currentImpulse = GetComponent<Rigidbody>()?.linearVelocity ?? Vector3.zero;
+
             if (shardsInstance != null)
             {
                 int shardCount = shardsInstance.transform.childCount;
@@ -43,6 +47,7 @@ public class Destructible : MonoBehaviour
                     if (shardRigidbody != null)
                     {
                         shardRigidbody.mass = shardMass;
+                        shardRigidbody.AddForce(currentImpulse, ForceMode.VelocityChange);
                     }
                 }
 
@@ -63,11 +68,6 @@ public class Destructible : MonoBehaviour
             shardsTimer += Time.deltaTime;
             if (shardsTimer >= shardsLifetime)
             {
-                if (shardsInstance != null)
-                {
-                    Destroy(shardsInstance);
-                }
-
                 shardsActive = false;
                 Destroy(gameObject);
             }
@@ -76,7 +76,7 @@ public class Destructible : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.CompareTag("Player") || collision.gameObject.CompareTag("Ground"))
+        if (IsBoosted || collision.gameObject.CompareTag("Player") || collision.gameObject.CompareTag("Ground"))
         {
             Destruct();
         }

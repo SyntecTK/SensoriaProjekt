@@ -71,6 +71,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 66f4a20e1757d95499e69dc4cf3f2c1a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5387887115463672258}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 66f4a20e1757d95499e69dc4cf3f2c1a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -8191197319220206486}
     - targetCorrespondingSourceObject: {fileID: -6796862662344421628, guid: 66f4a20e1757d95499e69dc4cf3f2c1a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2361941812377102474}
@@ -612,6 +615,19 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &-8191197319220206486
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5702909545230713885}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c4eb2b8702157446bba30e24a5fd041, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DestroyAfterTime
+  destroyTime: 3.5
 --- !u!1 &7082216896572700232 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -6796862662344421628, guid: 66f4a20e1757d95499e69dc4cf3f2c1a, type: 3}
