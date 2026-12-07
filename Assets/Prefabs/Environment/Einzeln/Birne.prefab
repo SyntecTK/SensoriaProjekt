@@ -146,4 +146,5 @@ MonoBehaviour:
   shards: {fileID: 2206583308599750030, guid: b6199189883fbf04bb5a656018169aca, type: 3}
   shardsInstance: {fileID: 0}
   splashParticles: {fileID: 5462680952587737766, guid: 396c739f4e33e7e4f835bb4bca677d43, type: 3}
+  splashParticlesList: []
   shardsLifetime: 3.5

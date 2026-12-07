@@ -1,4 +1,7 @@
+using NUnit.Framework;
 using System.Collections;
+using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Destructible : MonoBehaviour
@@ -7,11 +10,22 @@ public class Destructible : MonoBehaviour
 
     [SerializeField] private GameObject shards;
     [SerializeField] private GameObject shardsInstance;
+    [SerializeField] private List<ParticleSystem> splashParticlesList = new List<ParticleSystem>();
     [SerializeField] private ParticleSystem splashParticles;
+    private ParticleSystem splashInstance;
 
     [SerializeField] private float shardsLifetime = 3.5f;
     private float shardsTimer = 0f;
     private bool shardsActive = false;
+
+    private void Start()
+    {
+        if (splashParticles == null && splashParticlesList.Count > 0)
+        {
+            int randomIndex = Random.Range(0, splashParticlesList.Count);
+            splashParticles = splashParticlesList[randomIndex];
+        }
+    }
 
     private void Destruct()
     {
@@ -27,7 +41,7 @@ public class Destructible : MonoBehaviour
             
             if (splashParticles != null)
             {
-                ParticleSystem splashInstance = GameObject.Instantiate(splashParticles, transform.position, transform.rotation);
+                splashInstance = GameObject.Instantiate(splashParticles, transform.position, transform.rotation, transform);
                 splashInstance.Play();
             }
             
@@ -69,6 +83,13 @@ public class Destructible : MonoBehaviour
             if (shardsTimer >= shardsLifetime)
             {
                 shardsActive = false;
+
+                //if (splashInstance != null)
+                //{
+                //    splashInstance.Stop();
+                //    splashInstance.Clear();
+                //    Destroy(splashInstance.gameObject);
+                //}
                 Destroy(gameObject);
             }
         }

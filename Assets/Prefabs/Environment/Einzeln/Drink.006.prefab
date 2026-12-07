@@ -144,3 +144,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Destructible
   shards: {fileID: 1861527582889015020, guid: 4477a65682ecd4348886f85ae895c54a, type: 3}
+  shardsInstance: {fileID: 0}
+  splashParticles: {fileID: 0}
+  splashParticlesList:
+  - {fileID: 8277359586511818541, guid: 813f1a792d482e14a8beece433d8207d, type: 3}
+  - {fileID: 4587272665592957673, guid: c37b52d833754cf429a2b1fc0af6ff69, type: 3}
+  - {fileID: 5312144283869711348, guid: fec2b44ecf22c06408981d729c491f1c, type: 3}
+  - {fileID: 2402757178679730959, guid: 4601998596416fa45a1fe602aabaf8ce, type: 3}
+  - {fileID: 1275370860418302240, guid: 6177ab479a5858a4f8f479bae05622bb, type: 3}
+  - {fileID: 8416060792236963575, guid: 00080732878a77b4ead5b872bb8dcdc6, type: 3}
+  - {fileID: 7050138093536952370, guid: 5cb1c4597f3fabd408c19a7e8cd56bea, type: 3}
+  - {fileID: 5462680952587737766, guid: 396c739f4e33e7e4f835bb4bca677d43, type: 3}
+  - {fileID: 9064756729460645841, guid: 50ba930d3f46d4a43b74f0960a8add4c, type: 3}
+  - {fileID: 3025006119969234286, guid: 623fce784d7ff084cb6b773e190c51a6, type: 3}
+  shardsLifetime: 3.5
