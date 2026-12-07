@@ -18,8 +18,12 @@ public class Destructible : MonoBehaviour
     private float shardsTimer = 0f;
     private bool shardsActive = false;
 
+    [SerializeField] private List<AudioClip> audioClips = new List<AudioClip>();
+    private AudioSource audioSource;
+
     private void Start()
     {
+        audioSource = GetComponent<AudioSource>();
         if (splashParticles == null && splashParticlesList.Count > 0)
         {
             int randomIndex = Random.Range(0, splashParticlesList.Count);
@@ -29,6 +33,8 @@ public class Destructible : MonoBehaviour
 
     private void Destruct()
     {
+        audioSource.clip = audioClips[Random.Range(0, audioClips.Count)];
+        audioSource.Play();
         var parentShelf = transform.parent?.GetComponent<ShelfBehaviour>();
         if (parentShelf != null)
         {
