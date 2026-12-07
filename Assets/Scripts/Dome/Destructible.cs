@@ -5,6 +5,7 @@ public class Destructible : MonoBehaviour
 {
     [SerializeField] private GameObject shards;
     [SerializeField] private GameObject shardsInstance;
+    [SerializeField] private ParticleSystem splashParticles;
 
     [SerializeField] private float shardsLifetime = 3.5f;
     private float shardsTimer = 0f;
@@ -21,6 +22,12 @@ public class Destructible : MonoBehaviour
         if (shards != null)
         {
             shardsInstance = GameObject.Instantiate(shards, transform.position, transform.rotation);
+            
+            if (splashParticles != null)
+            {
+                ParticleSystem splashInstance = GameObject.Instantiate(splashParticles, transform.position, transform.rotation);
+                splashInstance.Play();
+            }
             
             if (shardsInstance != null)
             {
