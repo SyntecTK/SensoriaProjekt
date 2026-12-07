@@ -43,6 +43,9 @@ public class Destructible : MonoBehaviour
             {
                 splashInstance = GameObject.Instantiate(splashParticles, transform.position, transform.rotation, transform);
                 splashInstance.Play();
+                
+                Color particleColor = GetParticleColor(splashParticles);
+                EventManager.SplashCreated(particleColor);
             }
             
             Vector3 currentImpulse = GetComponent<Rigidbody>()?.linearVelocity ?? Vector3.zero;
@@ -99,7 +102,40 @@ public class Destructible : MonoBehaviour
     {
         if (IsBoosted || collision.gameObject.CompareTag("Player") || collision.gameObject.CompareTag("Ground"))
         {
+            if(shardsActive)return;
             Destruct();
         }
+    }
+
+    private Color GetParticleColor(ParticleSystem particleSystem)
+    {
+        ParticleSystem.MainModule mainModule = particleSystem.main;
+        
+        Debug.Log($"Particle Color Mode: {mainModule.startColor.mode}");
+        
+        if (mainModule.startColor.mode == ParticleSystemGradientMode.Color)
+        {
+            Color color = mainModule.startColor.color;
+            Debug.Log($"Got Color mode: {color}");
+            return color;
+        }
+        
+        if (mainModule.startColor.mode == ParticleSystemGradientMode.Gradient)
+        {
+            Gradient gradient = mainModule.startColor.gradient;
+            Color color = gradient.Evaluate(0.7f);
+            Debug.Log($"Got Gradient mode at 0.7: {color}");
+            return color;
+        }
+        
+        if (mainModule.startColor.mode == ParticleSystemGradientMode.TwoColors)
+        {
+            Color maxColor = mainModule.startColor.colorMax;
+            Debug.Log($"Got TwoColors mode, max color: {maxColor}");
+            return maxColor;
+        }
+        
+        Debug.LogWarning("No color mode matched, returning white");
+        return Color.white;
     }
 }

@@ -1,4 +1,5 @@
 using System;
+using UnityEngine;
 
 public static class EventManager 
 {
@@ -10,6 +11,7 @@ public static class EventManager
     public static event Action OnSirenStart;
     public static event Action OnGameEnd;
     public static event Action OnMayhemScoreChanged;
+    public static event System.Action<Color> OnSplashCreated;
 
     public static void Calibrate()
     {
@@ -49,5 +51,10 @@ public static class EventManager
     public static void MayhemScoreChanged()
     {
         OnMayhemScoreChanged?.Invoke();
+    }
+
+    public static void SplashCreated(Color splashColor)
+    {
+        OnSplashCreated?.Invoke(splashColor);
     }
 }
