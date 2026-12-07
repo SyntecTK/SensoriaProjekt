@@ -145,3 +145,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Destructible
   shards: {fileID: 5702909545230713885, guid: 2f42adf66cae1df49847cd5c589b39a5, type: 3}
+  shardsInstance: {fileID: 0}
+  splashParticles: {fileID: 2402757178679730959, guid: 4601998596416fa45a1fe602aabaf8ce, type: 3}
+  shardsLifetime: 3.5
