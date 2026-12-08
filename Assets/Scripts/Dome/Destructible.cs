@@ -6,7 +6,7 @@ using UnityEngine;
 
 public class Destructible : MonoBehaviour
 {
-    public bool IsBoosted { get; set; } = false;
+    public bool IsBoosted = false;
 
     [SerializeField] private GameObject shards;
     [SerializeField] private GameObject shardsInstance;
@@ -24,6 +24,7 @@ public class Destructible : MonoBehaviour
     private void Start()
     {
         audioSource = GetComponent<AudioSource>();
+
         if (splashParticles == null && splashParticlesList.Count > 0)
         {
             int randomIndex = Random.Range(0, splashParticlesList.Count);
@@ -33,8 +34,12 @@ public class Destructible : MonoBehaviour
 
     private void Destruct()
     {
-        audioSource.clip = audioClips[Random.Range(0, audioClips.Count -1)];
-        audioSource.Play();
+        if (audioClips.Count > 0 && audioSource != null)
+        {
+            audioSource.clip = audioClips[Random.Range(0, audioClips.Count -1)];
+            audioSource.Play();
+        }
+            
         var parentShelf = transform.parent?.GetComponent<ShelfBehaviour>();
         if (parentShelf != null)
         {
