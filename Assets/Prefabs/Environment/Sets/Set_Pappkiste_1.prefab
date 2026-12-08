@@ -154,6 +154,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b46f0109aec231e438cf0ba45322f321, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Destructible
+  IsBoosted: 0
   shards: {fileID: 9077220434378524408, guid: 18085f618e32d02469e5c13f11048d24, type: 3}
   shardsInstance: {fileID: 0}
   splashParticlesList: []
@@ -314,6 +315,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b46f0109aec231e438cf0ba45322f321, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Destructible
+  IsBoosted: 0
   shards: {fileID: 4189793277448324851, guid: f398eef578509644e9ef992e2fc0186a, type: 3}
   shardsInstance: {fileID: 0}
   splashParticlesList: []
@@ -475,6 +477,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b46f0109aec231e438cf0ba45322f321, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Destructible
+  IsBoosted: 0
   shards: {fileID: 6474752479242811491, guid: 8ba78ecb1d232cf4e938c4d3a465811f, type: 3}
   shardsInstance: {fileID: 0}
   splashParticlesList: []
@@ -586,13 +589,13 @@ MeshCollider:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -6070925077760743853, guid: f275d757bfad007469f131ae0541ed92, type: 3}
 --- !u!54 &2746257654632880312
@@ -776,6 +779,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b46f0109aec231e438cf0ba45322f321, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Destructible
+  IsBoosted: 0
   shards: {fileID: 8917770585494965834, guid: c2008e8f3b31f7642b701a3f2fa9a1da, type: 3}
   shardsInstance: {fileID: 0}
   splashParticlesList: []
@@ -1040,6 +1044,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b46f0109aec231e438cf0ba45322f321, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Destructible
+  IsBoosted: 0
   shards: {fileID: 376068494902289997, guid: 7d9a938aad3570a4b93dc5f29c03b128, type: 3}
   shardsInstance: {fileID: 0}
   splashParticlesList: []
