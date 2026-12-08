@@ -60,9 +60,53 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7537572729707333274, guid: 90d1cc656432e624eacbcb218d4d0974, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -5689332445409212728, guid: 90d1cc656432e624eacbcb218d4d0974, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -5048334417736401302, guid: 90d1cc656432e624eacbcb218d4d0974, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -4811251460295582879, guid: 90d1cc656432e624eacbcb218d4d0974, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -4551941121577122251, guid: 90d1cc656432e624eacbcb218d4d0974, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -1995847777556645983, guid: 90d1cc656432e624eacbcb218d4d0974, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 855718820454469912, guid: 90d1cc656432e624eacbcb218d4d0974, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 90d1cc656432e624eacbcb218d4d0974, type: 3}
       propertyPath: m_Name
       value: Drink.009_fractured
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 90d1cc656432e624eacbcb218d4d0974, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 976068807658308048, guid: 90d1cc656432e624eacbcb218d4d0974, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 7887892559456061260, guid: 90d1cc656432e624eacbcb218d4d0974, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8408250313151362677, guid: 90d1cc656432e624eacbcb218d4d0974, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -701,6 +745,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DestroyAfterTime
   destroyTime: 3.5
+  randomRange: 4
 --- !u!1 &8196006711662153318 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 976068807658308048, guid: 90d1cc656432e624eacbcb218d4d0974, type: 3}

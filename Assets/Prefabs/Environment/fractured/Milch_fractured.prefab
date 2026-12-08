@@ -48,9 +48,77 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -8352737102191847818, guid: c53a769465e395846baa95113d22f637, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -8016518978069839872, guid: c53a769465e395846baa95113d22f637, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -7733770259076723127, guid: c53a769465e395846baa95113d22f637, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -4902848026197320101, guid: c53a769465e395846baa95113d22f637, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -3914273513596917031, guid: c53a769465e395846baa95113d22f637, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -3553827717556915184, guid: c53a769465e395846baa95113d22f637, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -1994102235796462619, guid: c53a769465e395846baa95113d22f637, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -831445211194268688, guid: c53a769465e395846baa95113d22f637, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -636381987740930345, guid: c53a769465e395846baa95113d22f637, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: c53a769465e395846baa95113d22f637, type: 3}
       propertyPath: m_Name
       value: Milch_fractured
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: c53a769465e395846baa95113d22f637, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3819501046740248158, guid: c53a769465e395846baa95113d22f637, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4783395855203704448, guid: c53a769465e395846baa95113d22f637, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5192398804944610280, guid: c53a769465e395846baa95113d22f637, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5856896091656894833, guid: c53a769465e395846baa95113d22f637, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 6575474323004068188, guid: c53a769465e395846baa95113d22f637, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 7889040386739159693, guid: c53a769465e395846baa95113d22f637, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8083351483936919445, guid: c53a769465e395846baa95113d22f637, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -282,6 +350,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DestroyAfterTime
   destroyTime: 3.5
+  randomRange: 4
 --- !u!1 &3432273997737276495 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -8352737102191847818, guid: c53a769465e395846baa95113d22f637, type: 3}

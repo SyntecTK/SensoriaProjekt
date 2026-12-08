@@ -146,7 +146,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b46f0109aec231e438cf0ba45322f321, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Destructible
-  shards: {fileID: 4215008993952610992, guid: bcde8ed5631488e498a577ea00598ee2, type: 3}
+  shards: {fileID: 4189793277448324851, guid: f398eef578509644e9ef992e2fc0186a, type: 3}
   shardsInstance: {fileID: 0}
   splashParticlesList: []
   splashParticles: {fileID: 8416060792236963575, guid: 00080732878a77b4ead5b872bb8dcdc6, type: 3}
