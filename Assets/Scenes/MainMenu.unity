@@ -473,6 +473,63 @@ MonoBehaviour:
   alphaCutoff: 0.788
   fadeSpeed: 1
   centerOffset: {x: 0, y: 0}
+--- !u!1001 &391233009
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2292083084286469428, guid: dec8dfa0709aa3e489d0e5c7bae8e6ff, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -4.46232
+      objectReference: {fileID: 0}
+    - target: {fileID: 2292083084286469428, guid: dec8dfa0709aa3e489d0e5c7bae8e6ff, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 7.1783
+      objectReference: {fileID: 0}
+    - target: {fileID: 2292083084286469428, guid: dec8dfa0709aa3e489d0e5c7bae8e6ff, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -7.95977
+      objectReference: {fileID: 0}
+    - target: {fileID: 2292083084286469428, guid: dec8dfa0709aa3e489d0e5c7bae8e6ff, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2292083084286469428, guid: dec8dfa0709aa3e489d0e5c7bae8e6ff, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2292083084286469428, guid: dec8dfa0709aa3e489d0e5c7bae8e6ff, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2292083084286469428, guid: dec8dfa0709aa3e489d0e5c7bae8e6ff, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2292083084286469428, guid: dec8dfa0709aa3e489d0e5c7bae8e6ff, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2292083084286469428, guid: dec8dfa0709aa3e489d0e5c7bae8e6ff, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2292083084286469428, guid: dec8dfa0709aa3e489d0e5c7bae8e6ff, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6155135489171234128, guid: dec8dfa0709aa3e489d0e5c7bae8e6ff, type: 3}
+      propertyPath: m_Name
+      value: Phone
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: dec8dfa0709aa3e489d0e5c7bae8e6ff, type: 3}
 --- !u!1 &465226379
 GameObject:
   m_ObjectHideFlags: 0
@@ -1976,6 +2033,10 @@ MonoBehaviour:
   canvas: {fileID: 1465231862}
   moveDuration: 0.45
   stagger: 0.07
+  phoneController: {fileID: 0}
+  rollSteeringThreshold: 15
+  pitchConfirmThreshold: 20
+  inputCooldown: 0.3
 --- !u!114 &1409049900
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3129,3 +3190,4 @@ SceneRoots:
   - {fileID: 1465231863}
   - {fileID: 1491786903}
   - {fileID: 1217527123}
+  - {fileID: 391233009}

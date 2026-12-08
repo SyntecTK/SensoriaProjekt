@@ -33,16 +33,49 @@ public class MainMenuController : MonoBehaviour
     [SerializeField] float moveDuration = 0.45f;
     [SerializeField] float stagger = 0.07f;
 
+    [Header("Phone Controller")]
+    [SerializeField] PhoneControllerReceiver phoneController;
+    [SerializeField] float xRotationThreshold = 2.5f;
+    [SerializeField] float yRotationThreshold = 10f;
+    [SerializeField] float inputCooldown = 0.3f;
+
     readonly Dictionary<RectTransform, Vector2> homePos = new();
     readonly List<RectTransform> allPanels = new();
+    readonly List<Button> mainMenuButtons = new();
     CanvasGroup canvasGroup;
     RectTransform currentPanel;
     bool busy;
+    int selectedButtonIndex = 0;
+    float lastButtonChangeTime = -1f;
+    float lastConfirmTime = -1f;
+    float confirmHeldStartTime = -1f;
+    Quaternion phoneCalibrationRef = Quaternion.identity;
+    bool phoneCalibrated = false;
+
+    const float CONFIRM_HOLD_DURATION = 2f;
+
+    void Start()
+    {
+        // Auto-find PhoneControllerReceiver wenn nicht zugewiesen
+        if (!phoneController)
+        {
+            phoneController = FindObjectOfType<PhoneControllerReceiver>();
+            if (phoneController) Debug.Log("[Menu] PhoneControllerReceiver automatisch gefunden");
+        }
+        
+        UpdateButtonSelection();
+    }
 
     void Awake()
     {
         canvasGroup = canvas.GetComponent<CanvasGroup>();
         if (canvasGroup == null) canvasGroup = canvas.gameObject.AddComponent<CanvasGroup>();
+
+        // Buttons zur Liste hinzufügen, wenn sie zugewiesen sind
+        if (startButton) mainMenuButtons.Add(startButton);
+        if (settingsButton) mainMenuButtons.Add(settingsButton);
+        if (creditsButton) mainMenuButtons.Add(creditsButton);
+        if (quitButton) mainMenuButtons.Add(quitButton);
 
         allPanels.AddRange(new[] { mainPanel, settingsPanel, creditsPanel });
         foreach (var p in allPanels)
@@ -86,6 +119,92 @@ public class MainMenuController : MonoBehaviour
         if (audioSource && clickSound) audioSource.PlayOneShot(clickSound);
     }
 
+    void UpdateButtonSelection()
+    {
+        for (int i = 0; i < mainMenuButtons.Count; i++)
+        {
+            if (i == selectedButtonIndex)
+            {
+                var button = mainMenuButtons[i];
+                button.OnSelect(null);
+                StartCoroutine(ForceHighlight(button));
+            }
+        }
+    }
+
+    IEnumerator ForceHighlight(Button button)
+    {
+        yield return null;
+        UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(button.gameObject);
+    }
+
+    void HandlePhoneInput()
+    {
+        if (!phoneController || !phoneController.Connected || mainMenuButtons.Count == 0)
+        {
+            if (!phoneController) Debug.Log("[Menu] PhoneController nicht zugewiesen oder nicht verbunden");
+            return;
+        }
+
+        if (!phoneCalibrated)
+        {
+            phoneCalibrationRef = phoneController.Attitude;
+            phoneCalibrated = true;
+            Debug.Log("[Menu] Phone kalibriert");
+            return;
+        }
+
+        Quaternion phoneDelta = Quaternion.Inverse(phoneCalibrationRef) * phoneController.Attitude;
+        Vector3 euler = phoneDelta.eulerAngles;
+
+        float pitchX = Mathf.DeltaAngle(0f, euler.x);  // Seitliche Neigung = Button-Wechsel
+        float yawY = Mathf.DeltaAngle(0f, euler.y);    // Neigung vorne/hinten = Bestätigen
+
+        Debug.Log($"[Menu] X (Seite): {pitchX:F2}°, Y (vorne/hinten): {yawY:F2}°");
+
+        // X-Achse für Button-Wechsel (seitliche Neigung)
+        if (Mathf.Abs(pitchX) > xRotationThreshold && Time.time - lastButtonChangeTime > inputCooldown)
+        {
+            int oldIndex = selectedButtonIndex;
+            selectedButtonIndex += pitchX > 0f ? 1 : -1;
+            selectedButtonIndex = Mathf.Clamp(selectedButtonIndex, 0, mainMenuButtons.Count - 1);
+            Debug.Log($"[Menu] Button-Wechsel: {oldIndex} -> {selectedButtonIndex}");
+            UpdateButtonSelection();
+            lastButtonChangeTime = Time.time;
+        }
+
+        // Y-Achse für Bestätigen (Neigung vorne/hinten) - 2 Sekunden halten
+        if (Mathf.Abs(yawY) > yRotationThreshold)
+        {
+            if (confirmHeldStartTime < 0f)
+            {
+                confirmHeldStartTime = Time.time;
+                Debug.Log($"[Menu] Bestätigung erkannt ({yawY:F2}°) - halte 2 Sekunden...");
+            }
+            else
+            {
+                float heldTime = Time.time - confirmHeldStartTime;
+                Debug.Log($"[Menu] Bestätigung gehalten: {heldTime:F2}s / {CONFIRM_HOLD_DURATION}s");
+                
+                if (heldTime >= CONFIRM_HOLD_DURATION && Time.time - lastConfirmTime > inputCooldown)
+                {
+                    Debug.Log("[Menu] 2 Sekunden gehalten - Button aktiviert!");
+                    mainMenuButtons[selectedButtonIndex].onClick.Invoke();
+                    lastConfirmTime = Time.time;
+                    confirmHeldStartTime = -1f;
+                }
+            }
+        }
+        else
+        {
+            if (confirmHeldStartTime >= 0f)
+            {
+                Debug.Log("[Menu] Position gelöst - Hold abgebrochen");
+            }
+            confirmHeldStartTime = -1f;
+        }
+    }
+
     void OnStart()
     {
         if (busy) return;
@@ -100,6 +219,11 @@ public class MainMenuController : MonoBehaviour
         if (music) StartCoroutine(music.Fade(0f, moveDuration));
         yield return Animate(currentPanel, false);
         SceneManager.LoadScene("Supermarkt_Staffiert");
+    }
+
+    void Update()
+    {
+        HandlePhoneInput();
     }
 
     void OnQuit()

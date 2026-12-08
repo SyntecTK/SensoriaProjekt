@@ -150,7 +150,9 @@ MonoBehaviour:
   splashParticlesList: []
   splashParticles: {fileID: 0}
   shardsLifetime: 3.5
-  audioClips: []
+  audioClips:
+  - {fileID: 8300000, guid: cec21350515de6c4c99c2832987802c2, type: 3}
+  - {fileID: 8300000, guid: 3821cd6ee74e0a842bd6c47c0ea37ff2, type: 3}
 --- !u!114 &1051249290994831850
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -178,10 +180,10 @@ AudioSource:
   m_GameObject: {fileID: 6455269552629979008}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 2302074218474606394, guid: 092134df0f115bc459c7ab328ae89f4a, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0

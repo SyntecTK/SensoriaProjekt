@@ -17,8 +17,6 @@ public class PhoneControllerReceiver : MonoBehaviour
     public Vector3 RotationRate { get; private set; }
     public bool Touching { get; private set; }
     public bool Connected => Time.time - lastPacketTime < 1f;
-
-    [SerializeField] private SimpleRotater rotater;
     
     UdpClient udp;
     Thread thread;
