@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 4531389652994704867}
   - component: {fileID: 4183988195536194044}
   - component: {fileID: 3139545298088692619}
+  - component: {fileID: 7759474318722384057}
   m_Layer: 0
   m_Name: Aubergine
   m_TagString: Untagged
@@ -141,6 +142,24 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &7759474318722384057
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2729821915862459446}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b46f0109aec231e438cf0ba45322f321, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Destructible
+  shards: {fileID: 9077220434378524408, guid: 18085f618e32d02469e5c13f11048d24, type: 3}
+  shardsInstance: {fileID: 0}
+  splashParticlesList: []
+  splashParticles: {fileID: 0}
+  shardsLifetime: 3.5
+  audioClips: []
 --- !u!1 &3178744602460024777
 GameObject:
   m_ObjectHideFlags: 0
@@ -154,6 +173,7 @@ GameObject:
   - component: {fileID: 3971567047501827612}
   - component: {fileID: 8028406794398949172}
   - component: {fileID: 1703773373849804738}
+  - component: {fileID: 633016599443321740}
   m_Layer: 0
   m_Name: Lauch
   m_TagString: Untagged
@@ -282,6 +302,24 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &633016599443321740
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3178744602460024777}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b46f0109aec231e438cf0ba45322f321, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Destructible
+  shards: {fileID: 4189793277448324851, guid: f398eef578509644e9ef992e2fc0186a, type: 3}
+  shardsInstance: {fileID: 0}
+  splashParticlesList: []
+  splashParticles: {fileID: 0}
+  shardsLifetime: 3.5
+  audioClips: []
 --- !u!1 &4384560384151450053
 GameObject:
   m_ObjectHideFlags: 0
@@ -295,6 +333,7 @@ GameObject:
   - component: {fileID: 2871583524609544208}
   - component: {fileID: 4597293459408556675}
   - component: {fileID: 983305347601175055}
+  - component: {fileID: 2582027984736815886}
   m_Layer: 0
   m_Name: "K\xE4se_Eck"
   m_TagString: Untagged
@@ -424,6 +463,24 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 7807142092902960934, guid: fd2620c79a3cd2a498de8d0aa5d250df, type: 3}
+--- !u!114 &2582027984736815886
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4384560384151450053}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b46f0109aec231e438cf0ba45322f321, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Destructible
+  shards: {fileID: 6474752479242811491, guid: 8ba78ecb1d232cf4e938c4d3a465811f, type: 3}
+  shardsInstance: {fileID: 0}
+  splashParticlesList: []
+  splashParticles: {fileID: 0}
+  shardsLifetime: 3.5
+  audioClips: []
 --- !u!1 &4580624367193771070
 GameObject:
   m_ObjectHideFlags: 0
@@ -435,6 +492,8 @@ GameObject:
   - component: {fileID: 3808485332679464580}
   - component: {fileID: 249297417217382689}
   - component: {fileID: 2634986109800213995}
+  - component: {fileID: 88563741525963096}
+  - component: {fileID: 2746257654632880312}
   m_Layer: 0
   m_Name: Kiste_Pappe
   m_TagString: Untagged
@@ -514,6 +573,55 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &88563741525963096
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4580624367193771070}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -6070925077760743853, guid: f275d757bfad007469f131ae0541ed92, type: 3}
+--- !u!54 &2746257654632880312
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4580624367193771070}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1 &5389670332344276439
 GameObject:
   m_ObjectHideFlags: 0
@@ -527,6 +635,7 @@ GameObject:
   - component: {fileID: 5893814350161392642}
   - component: {fileID: 3271645232791482732}
   - component: {fileID: 5286122237422206317}
+  - component: {fileID: 2288154666123295568}
   m_Layer: 0
   m_Name: Karotte
   m_TagString: Untagged
@@ -655,6 +764,24 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &2288154666123295568
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5389670332344276439}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b46f0109aec231e438cf0ba45322f321, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Destructible
+  shards: {fileID: 8917770585494965834, guid: c2008e8f3b31f7642b701a3f2fa9a1da, type: 3}
+  shardsInstance: {fileID: 0}
+  splashParticlesList: []
+  splashParticles: {fileID: 0}
+  shardsLifetime: 3.5
+  audioClips: []
 --- !u!1 &6943680692826585396
 GameObject:
   m_ObjectHideFlags: 0
@@ -664,13 +791,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8062485486347380668}
-  - component: {fileID: 7813140221625249348}
   - component: {fileID: 2473295618585314149}
-  - component: {fileID: 6726321999375297117}
-  - component: {fileID: 8387568954894126509}
-  - component: {fileID: 8357267817875740945}
-  - component: {fileID: 668863339316109984}
-  - component: {fileID: 6268181827679962621}
+  - component: {fileID: 7813140221625249348}
+  - component: {fileID: 2293463605149197416}
   m_Layer: 0
   m_Name: Set_Pappkiste_1
   m_TagString: Untagged
@@ -699,6 +822,19 @@ Transform:
   - {fileID: 7143475650462871776}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2473295618585314149
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6943680692826585396}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab9fa283014a45d4fbd0a497c80ed15d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShelfBehaviour
+  boostForce: 2
 --- !u!54 &7813140221625249348
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -726,20 +862,7 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &2473295618585314149
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6943680692826585396}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ab9fa283014a45d4fbd0a497c80ed15d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShelfBehaviour
-  boostForce: 10
---- !u!65 &6726321999375297117
+--- !u!65 &2293463605149197416
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -754,96 +877,12 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 64
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.69873834, y: 0.5019244, z: 1}
-  m_Center: {x: -0.0018615127, y: 0.2490378, z: 0}
---- !u!65 &8387568954894126509
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6943680692826585396}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.07484114, y: 0.5019244, z: 1}
-  m_Center: {x: -0.3138101, y: 0.2490378, z: 0}
---- !u!65 &8357267817875740945
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6943680692826585396}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.08025327, y: 0.5019244, z: 1}
-  m_Center: {x: 0.30738103, y: 0.2490378, z: 0}
---- !u!65 &668863339316109984
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6943680692826585396}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.69873834, y: 0.5019244, z: 0.079821706}
-  m_Center: {x: -0.0018615127, y: 0.2490378, z: 0.46008915}
---- !u!65 &6268181827679962621
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6943680692826585396}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.69873834, y: 0.5019244, z: 0.09602597}
-  m_Center: {x: -0.0018615127, y: 0.2490378, z: -0.45198703}
+  m_Size: {x: 1.0313324, y: 0.58379424, z: 1.0674953}
+  m_Center: {x: -0.0021856427, y: 0.2877906, z: 0.02493295}
 --- !u!1 &7523661119224654426
 GameObject:
   m_ObjectHideFlags: 0
@@ -857,6 +896,7 @@ GameObject:
   - component: {fileID: 8316342689320799119}
   - component: {fileID: 2691007770205842645}
   - component: {fileID: 1467137094620510770}
+  - component: {fileID: 4631904948588819839}
   m_Layer: 0
   m_Name: Apfel
   m_TagString: Untagged
@@ -988,3 +1028,21 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &4631904948588819839
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7523661119224654426}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b46f0109aec231e438cf0ba45322f321, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Destructible
+  shards: {fileID: 376068494902289997, guid: 7d9a938aad3570a4b93dc5f29c03b128, type: 3}
+  shardsInstance: {fileID: 0}
+  splashParticlesList: []
+  splashParticles: {fileID: 0}
+  shardsLifetime: 3.5
+  audioClips: []

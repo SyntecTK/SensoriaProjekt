@@ -65,14 +65,14 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: cd5d3c1e20ee8a14c83cd47dfaeb424d, type: 3}
+      insertIndex: 1
+      addedObject: {fileID: 8951858439831507816}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: cd5d3c1e20ee8a14c83cd47dfaeb424d, type: 3}
       insertIndex: -1
       addedObject: {fileID: -2088120455062408038}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: cd5d3c1e20ee8a14c83cd47dfaeb424d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 305003796472687234}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: cd5d3c1e20ee8a14c83cd47dfaeb424d, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 8951858439831507816}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: cd5d3c1e20ee8a14c83cd47dfaeb424d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6396020515420337443}
@@ -97,6 +97,19 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: cd5d3c1e20ee8a14c83cd47dfaeb424d, type: 3}
   m_PrefabInstance: {fileID: 5475356547171823631}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8951858439831507816
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5133318613973077342}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab9fa283014a45d4fbd0a497c80ed15d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShelfBehaviour
+  boostForce: 4
 --- !u!64 &-2088120455062408038
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -140,19 +153,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.134631, y: 1.1907645, z: 1.2961566}
   m_Center: {x: 0.53436786, y: 0.5834177, z: 0.5910784}
---- !u!114 &8951858439831507816
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5133318613973077342}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ab9fa283014a45d4fbd0a497c80ed15d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShelfBehaviour
-  boostForce: 4
 --- !u!65 &6396020515420337443
 BoxCollider:
   m_ObjectHideFlags: 0

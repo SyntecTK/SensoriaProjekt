@@ -65,17 +65,33 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ed0bc75c3bc282046a858ce5d970c477, type: 3}
+      insertIndex: 1
+      addedObject: {fileID: 2531738517636797109}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ed0bc75c3bc282046a858ce5d970c477, type: 3}
       insertIndex: -1
       addedObject: {fileID: -6324901218760402935}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ed0bc75c3bc282046a858ce5d970c477, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 2531738517636797109}
+      addedObject: {fileID: 191120524747245348}
   m_SourcePrefab: {fileID: 100100000, guid: ed0bc75c3bc282046a858ce5d970c477, type: 3}
 --- !u!1 &8031828416912235646 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: ed0bc75c3bc282046a858ce5d970c477, type: 3}
   m_PrefabInstance: {fileID: 7185388433550614831}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2531738517636797109
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8031828416912235646}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab9fa283014a45d4fbd0a497c80ed15d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShelfBehaviour
+  boostForce: 2
 --- !u!64 &-6324901218760402935
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -98,16 +114,24 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4625063759658147049, guid: ed0bc75c3bc282046a858ce5d970c477, type: 3}
---- !u!114 &2531738517636797109
-MonoBehaviour:
+--- !u!65 &191120524747245348
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8031828416912235646}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 64
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
   m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ab9fa283014a45d4fbd0a497c80ed15d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShelfBehaviour
-  boostForce: 2
+  serializedVersion: 3
+  m_Size: {x: 1.3045629, y: 3.0213804, z: 1.59287}
+  m_Center: {x: 0.6303571, y: 1.5081704, z: 0.7770796}
