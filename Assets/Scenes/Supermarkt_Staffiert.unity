@@ -38299,7 +38299,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7431840978983736008, guid: d2c6af223652963468330bb05735eafb, type: 3}
       propertyPath: grindBoostForce
-      value: 50
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 7432914081273825782, guid: d2c6af223652963468330bb05735eafb, type: 3}
       propertyPath: m_Enabled

@@ -9,6 +9,7 @@ public class Rail : MonoBehaviour
 
     [Header("Settings")]
     [SerializeField] private bool recalculateRailDirectionOnStart, isOneDirectional;
+    [SerializeField] private float boostMultiplier = 1f;
 
     private void Awake()
     {
@@ -37,7 +38,7 @@ public class Rail : MonoBehaviour
             }
 
             var newRailGrind = other.gameObject.GetComponentInChildren<SimpleRailGrind>();
-            if (newRailGrind != null) { newRailGrind.UpdateRail(true, railFlipped ? -RailDirection : RailDirection); }
+            if (newRailGrind != null) { newRailGrind.UpdateRail(true, railFlipped ? -RailDirection : RailDirection, boostMultiplier); }
         }
     }
 
