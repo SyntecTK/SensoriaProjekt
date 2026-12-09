@@ -52,7 +52,7 @@ public class MainMenuController : MonoBehaviour
     Quaternion phoneCalibrationRef = Quaternion.identity;
     bool phoneCalibrated = false;
 
-    const float CONFIRM_HOLD_DURATION = 2f;
+    const float CONFIRM_HOLD_DURATION = 1.3f;
 
     void Start()
     {
