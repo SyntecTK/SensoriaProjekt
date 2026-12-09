@@ -11,11 +11,14 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioSource sirenSource;
     [SerializeField, Min(0f)] private float sirenFadeInDuration = 2f;
 
+    private Coroutine sirenFadeRoutine;
+
     private void OnEnable()
     {
         EventManager.OnIntroEnded += StartBGM;
         EventManager.OnRoundStarted += UnmuteSFX;
         EventManager.OnGameEnd += MuteSFX;
+        EventManager.OnGameEnd += StopSiren;
         EventManager.OnSirenStart += FadeInSiren;
     }
 
@@ -24,7 +27,10 @@ public class AudioManager : MonoBehaviour
         EventManager.OnIntroEnded -= StartBGM;
         EventManager.OnRoundStarted -= UnmuteSFX;
         EventManager.OnGameEnd -= MuteSFX;
+        EventManager.OnGameEnd -= StopSiren;
         EventManager.OnSirenStart -= FadeInSiren;
+
+        StopSiren();
     }
 
     private void OnDestroy()
@@ -50,7 +56,12 @@ public class AudioManager : MonoBehaviour
             return;
         }
 
-        StartCoroutine(FadeInSirenRoutine());
+        if (sirenFadeRoutine != null)
+        {
+            StopCoroutine(sirenFadeRoutine);
+        }
+
+        sirenFadeRoutine = StartCoroutine(FadeInSirenRoutine());
     }
 
     private IEnumerator FadeInSirenRoutine()
@@ -74,6 +85,21 @@ public class AudioManager : MonoBehaviour
         }
 
         sirenSource.volume = targetVolume;
+        sirenFadeRoutine = null;
+    }
+
+    private void StopSiren()
+    {
+        if (sirenFadeRoutine != null)
+        {
+            StopCoroutine(sirenFadeRoutine);
+            sirenFadeRoutine = null;
+        }
+
+        if (sirenSource != null)
+        {
+            sirenSource.Stop();
+        }
     }
 
     private void MuteSFX()

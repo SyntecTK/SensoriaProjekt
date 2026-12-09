@@ -34183,7 +34183,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a181044742bf05c4cb0498070edfdac1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  roundTimeInSeconds: 120
+  roundTimeInSeconds: 25
   totalCollectibles: 10
   resetDelay: 10
 --- !u!4 &2071063499
