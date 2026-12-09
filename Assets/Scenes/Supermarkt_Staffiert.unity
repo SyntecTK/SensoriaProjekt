@@ -39254,6 +39254,14 @@ PrefabInstance:
       value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 4691467584868166220, guid: d2c6af223652963468330bb05735eafb, type: 3}
+      propertyPath: maxTurnRate
+      value: 140
+      objectReference: {fileID: 0}
+    - target: {fileID: 4691467584868166220, guid: d2c6af223652963468330bb05735eafb, type: 3}
+      propertyPath: maxSteerRoll
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 4691467584868166220, guid: d2c6af223652963468330bb05735eafb, type: 3}
       propertyPath: phoneMovement
       value: 
       objectReference: {fileID: 2070978683}
