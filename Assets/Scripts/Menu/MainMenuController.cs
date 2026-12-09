@@ -121,21 +121,18 @@ public class MainMenuController : MonoBehaviour
 
     void UpdateButtonSelection()
     {
-        for (int i = 0; i < mainMenuButtons.Count; i++)
-        {
-            if (i == selectedButtonIndex)
-            {
-                var button = mainMenuButtons[i];
-                button.OnSelect(null);
-                StartCoroutine(ForceHighlight(button));
-            }
-        }
-    }
+        if (mainMenuButtons.Count == 0) return;
 
-    IEnumerator ForceHighlight(Button button)
-    {
-        yield return null;
-        UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(button.gameObject);
+        var es = UnityEngine.EventSystems.EventSystem.current;
+        if (es == null)
+        {
+            Debug.LogWarning("[Menu] Kein EventSystem in der Szene - Button-Auswahl nicht möglich");
+            return;
+        }
+
+        // Einziger Weg der Auswahl: EventSystem schickt OnDeselect an den alten
+        // und OnSelect an den neuen Button (Selectable-Farbe + MenuButtonHover-Rand).
+        es.SetSelectedGameObject(mainMenuButtons[selectedButtonIndex].gameObject);
     }
 
     void HandlePhoneInput()
