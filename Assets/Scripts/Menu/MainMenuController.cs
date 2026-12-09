@@ -159,8 +159,12 @@ public class MainMenuController : MonoBehaviour
 
         Debug.Log($"[Menu] X (Seite): {pitchX:F2}°, Y (vorne/hinten): {yawY:F2}°");
 
+        // Bestätigungs-Neigung aktiv? Dann ist der Button-Wechsel gesperrt,
+        // damit die Auswahl beim Halten nicht verrutscht.
+        bool confirmTiltActive = Mathf.Abs(yawY) > yRotationThreshold;
+
         // X-Achse für Button-Wechsel (seitliche Neigung)
-        if (Mathf.Abs(pitchX) > xRotationThreshold && Time.time - lastButtonChangeTime > inputCooldown)
+        if (!confirmTiltActive && Mathf.Abs(pitchX) > xRotationThreshold && Time.time - lastButtonChangeTime > inputCooldown)
         {
             int oldIndex = selectedButtonIndex;
             selectedButtonIndex += pitchX > 0f ? 1 : -1;
@@ -171,7 +175,7 @@ public class MainMenuController : MonoBehaviour
         }
 
         // Y-Achse für Bestätigen (Neigung vorne/hinten) - 2 Sekunden halten
-        if (Mathf.Abs(yawY) > yRotationThreshold)
+        if (confirmTiltActive)
         {
             if (confirmHeldStartTime < 0f)
             {
