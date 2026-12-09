@@ -72,6 +72,7 @@ MonoBehaviour:
   railFlipped: 0
   recalculateRailDirectionOnStart: 0
   isOneDirectional: 0
+  boostMultiplier: 1
 --- !u!1 &4002590591069044611
 GameObject:
   m_ObjectHideFlags: 0
