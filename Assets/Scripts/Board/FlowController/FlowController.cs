@@ -38,7 +38,7 @@ public class FlowController : MonoBehaviour, IReposition, IReferenceRigidbody
     GroundDataDelegate OnGroundDataUpdated;
     public Action<float> OnSimulate;
 
-    // movement lock (e.g. during the intro sequence)
+    // movement lock (during the intro sequence and after the game has ended)
     private bool isMovementLocked = false;
     private bool isFrozenByLock = false;
 
@@ -47,6 +47,7 @@ public class FlowController : MonoBehaviour, IReposition, IReferenceRigidbody
         EventManager.OnWallrideStarted += HandleWallrideStarted;
         EventManager.OnRoundStarted += LockMovement;
         EventManager.OnIntroEnded += UnlockMovement;
+        EventManager.OnGameEnd += LockMovement;
     }
 
     private void OnDisable()
@@ -54,6 +55,7 @@ public class FlowController : MonoBehaviour, IReposition, IReferenceRigidbody
         EventManager.OnWallrideStarted -= HandleWallrideStarted;
         EventManager.OnRoundStarted -= LockMovement;
         EventManager.OnIntroEnded -= UnlockMovement;
+        EventManager.OnGameEnd -= LockMovement;
     }
 
     private void LockMovement()

@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -22,7 +21,6 @@ public class GameManager : MonoBehaviour
     [Header("Game Settings")]
     [SerializeField] private int roundTimeInSeconds;
     [SerializeField] private int totalCollectibles;
-    [SerializeField] private float resetDelay = 10f;
 
     private int currentCollectibles = 0;
     public int CurrentCollectibles => currentCollectibles;
@@ -126,11 +124,5 @@ public class GameManager : MonoBehaviour
         }
 
         EventManager.GameEnded();
-        StartCoroutine(ResetGame());
-    }
-    IEnumerator ResetGame()
-    {
-        yield return new WaitForSeconds(resetDelay);
-        SceneManager.LoadScene("MainMenu");
     }
 }

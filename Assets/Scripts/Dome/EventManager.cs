@@ -10,6 +10,7 @@ public static class EventManager
     public static event Action OnWallrideStarted;
     public static event Action OnSirenStart;
     public static event Action OnGameEnd;
+    public static event Action OnEndStickersFinished;
     public static event Action OnMayhemScoreChanged;
     public static event System.Action<Color> OnSplashCreated;
 
@@ -46,6 +47,11 @@ public static class EventManager
     public static void GameEnded()
     {
         OnGameEnd?.Invoke();
+    }
+
+    public static void EndStickersFinished()
+    {
+        OnEndStickersFinished?.Invoke();
     }
 
     public static void MayhemScoreChanged()

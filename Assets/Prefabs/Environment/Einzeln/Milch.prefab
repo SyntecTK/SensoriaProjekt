@@ -143,4 +143,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b46f0109aec231e438cf0ba45322f321, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Destructible
+  IsBoosted: 0
   shards: {fileID: 3419805560380104552, guid: 581ec75cb4b7b8046acd5f01fa6f43d1, type: 3}
+  shardsInstance: {fileID: 0}
+  splashParticlesList: []
+  splashParticles: {fileID: 0}
+  shardsLifetime: 3.5
+  audioClips:
+  - {fileID: 8300000, guid: b754ac3ea96b68d4e848ad4707b66a3f, type: 3}
+  - {fileID: 8300000, guid: ce2bd84d34a4e314c9799c023bd98e99, type: 3}
+  - {fileID: 8300000, guid: 50d08097fb807924ba06daa2395a6b46, type: 3}

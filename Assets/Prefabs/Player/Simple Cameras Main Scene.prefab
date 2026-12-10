@@ -257,7 +257,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineFollow
   TrackerSettings:
-    BindingMode: 5
+    BindingMode: 1
     PositionDamping: {x: 1, y: 1, z: 0.6}
     AngularDampingMode: 0
     RotationDamping: {x: 1, y: 1, z: 1}

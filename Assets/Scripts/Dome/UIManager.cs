@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using TMPro;
 public class UIManager : MonoBehaviour
@@ -8,12 +9,17 @@ public class UIManager : MonoBehaviour
     [SerializeField] private Image introImage;
     [SerializeField] private Sprite[] introSprites;
     private AudioSource audioSource;
-    
+
 
     [Header("Gameplay UI")]
     [SerializeField] private TMP_Text timerTXT;
     [SerializeField] private TMP_Text collectiblesTXT;
     [SerializeField] private TMP_Text mayhemScoreTXT;
+
+    [SerializeField] private Button restartButton;
+    [SerializeField] private Button mainMenuButton;
+    [SerializeField] private string mainMenuSceneName = "MainMenu";
+    private bool sceneLoading = false;
 
     [Header("Gameplay Stickers")]
     [SerializeField] private Image stickerImage;
@@ -31,6 +37,26 @@ public class UIManager : MonoBehaviour
     [SerializeField] private float endStickerStartDelay = 2f;
     [SerializeField] private float endStickerInterval = 0.3f;
 
+    [Header("Phone Controller")]
+    [SerializeField] private PhoneControllerReceiver phoneController;
+    [SerializeField] private float xRotationThreshold = 2.5f;
+    [SerializeField] private float yRotationThreshold = 10f;
+    [SerializeField] private float inputCooldown = 0.3f;
+    [Tooltip("Wartezeit nach Anzeige des End-Screens, bevor kalibriert wird und die Buttons auf das Handy reagieren")]
+    [SerializeField] private float endScreenInputDelay = 2f;
+
+    private const float CONFIRM_HOLD_DURATION = 1.3f;
+
+    private float endScreenShownTime = -1f;
+
+    private Button[] endScreenButtons;
+    private int selectedButtonIndex = 0;
+    private float lastButtonChangeTime = -1f;
+    private float lastConfirmTime = -1f;
+    private float confirmHeldStartTime = -1f;
+    private Quaternion phoneCalibrationRef = Quaternion.identity;
+    private bool phoneCalibrated = false;
+
     private Vector3 originalScale;
     private Coroutine introCoroutine;
     private Coroutine stickerCoroutine;
@@ -43,6 +69,21 @@ public class UIManager : MonoBehaviour
         stickerOriginalCanvasPos = canvasRect.InverseTransformPoint(stickerImage.transform.position);
         audioSource = GetComponent<AudioSource>();
         gameEndScreen.SetActive(false);
+
+        var buttons = new System.Collections.Generic.List<Button>();
+        if (restartButton) buttons.Add(restartButton);
+        if (mainMenuButton) buttons.Add(mainMenuButton);
+        endScreenButtons = buttons.ToArray();
+    }
+
+    void Start()
+    {
+        // Auto-find PhoneControllerReceiver wenn nicht zugewiesen
+        if (!phoneController)
+        {
+            phoneController = FindAnyObjectByType<PhoneControllerReceiver>();
+            if (phoneController) Debug.Log("[UI] PhoneControllerReceiver automatisch gefunden");
+        }
     }
 
     void OnEnable()
@@ -52,8 +93,11 @@ public class UIManager : MonoBehaviour
         EventManager.OnRoundStarted += StartIntro;
         EventManager.OnGameEnd += HandleGameEnd;
         EventManager.OnMayhemScoreChanged += HandleMayhemScoreChanged;
+
+        if (restartButton) restartButton.onClick.AddListener(RestartGame);
+        if (mainMenuButton) mainMenuButton.onClick.AddListener(BackToMainMenu);
     }
-    
+
     void OnDisable()
     {
         EventManager.OnCollectibleCollected -= UpdateUI;
@@ -61,16 +105,117 @@ public class UIManager : MonoBehaviour
         EventManager.OnRoundStarted -= StartIntro;
         EventManager.OnGameEnd -= HandleGameEnd;
         EventManager.OnMayhemScoreChanged -= HandleMayhemScoreChanged;
+
+        if (restartButton) restartButton.onClick.RemoveListener(RestartGame);
+        if (mainMenuButton) mainMenuButton.onClick.RemoveListener(BackToMainMenu);
+    }
+
+    // Lädt die aktuelle Spielszene komplett neu. Dadurch werden GameManager (Timer,
+    // Collectibles, Mayhem Score), Spieler, Physik, Audio und UI auf den Startzustand gesetzt.
+    public void RestartGame()
+    {
+        if (sceneLoading) return;
+        sceneLoading = true;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    public void BackToMainMenu()
+    {
+        if (sceneLoading) return;
+        sceneLoading = true;
+        SceneManager.LoadScene(mainMenuSceneName);
     }
 
     void Update()
     {
         UpdateUI();
+
+        if (gameEndScreen.activeInHierarchy)
+        {
+            HandlePhoneInput();
+        }
     }
-    
+
+    private void UpdateButtonSelection()
+    {
+        if (endScreenButtons.Length == 0) return;
+
+        var es = UnityEngine.EventSystems.EventSystem.current;
+        if (es == null)
+        {
+            Debug.LogWarning("[UI] Kein EventSystem in der Szene - Button-Auswahl nicht möglich");
+            return;
+        }
+
+        es.SetSelectedGameObject(endScreenButtons[selectedButtonIndex].gameObject);
+    }
+
+    private void HandlePhoneInput()
+    {
+        if (!phoneController || !phoneController.Connected || endScreenButtons.Length == 0) return;
+
+        // Dem Spieler Zeit geben, das Handy aus der Fahrhaltung in die Ruhelage zu bringen
+        if (Time.time - endScreenShownTime < endScreenInputDelay) return;
+
+        // Erst nach der Wartezeit die aktuelle Handyhaltung als Nullpunkt nehmen
+        if (!phoneCalibrated)
+        {
+            phoneCalibrationRef = phoneController.Attitude;
+            phoneCalibrated = true;
+            Debug.Log("[UI] Phone kalibriert");
+            return;
+        }
+
+        Quaternion phoneDelta = Quaternion.Inverse(phoneCalibrationRef) * phoneController.Attitude;
+        Vector3 euler = phoneDelta.eulerAngles;
+
+        float pitchX = Mathf.DeltaAngle(0f, euler.x);  // Seitliche Neigung = Button-Wechsel
+        float yawY = Mathf.DeltaAngle(0f, euler.y);    // Neigung vorne/hinten = Bestätigen
+
+        // Bestätigungs-Neigung aktiv? Dann ist der Button-Wechsel gesperrt,
+        // damit die Auswahl beim Halten nicht verrutscht.
+        bool confirmTiltActive = Mathf.Abs(yawY) > yRotationThreshold;
+
+        // X-Achse für Button-Wechsel (seitliche Neigung)
+        if (!confirmTiltActive && Mathf.Abs(pitchX) > xRotationThreshold && Time.time - lastButtonChangeTime > inputCooldown)
+        {
+            selectedButtonIndex += pitchX > 0f ? 1 : -1;
+            selectedButtonIndex = Mathf.Clamp(selectedButtonIndex, 0, endScreenButtons.Length - 1);
+            UpdateButtonSelection();
+            lastButtonChangeTime = Time.time;
+        }
+
+        // Y-Achse für Bestätigen (Neigung vorne/hinten) - gedrückt halten
+        if (confirmTiltActive)
+        {
+            if (confirmHeldStartTime < 0f)
+            {
+                confirmHeldStartTime = Time.time;
+            }
+            else if (Time.time - confirmHeldStartTime >= CONFIRM_HOLD_DURATION && Time.time - lastConfirmTime > inputCooldown)
+            {
+                Debug.Log($"[UI] Button aktiviert: {endScreenButtons[selectedButtonIndex].name}");
+                endScreenButtons[selectedButtonIndex].onClick.Invoke();
+                lastConfirmTime = Time.time;
+                confirmHeldStartTime = -1f;
+            }
+        }
+        else
+        {
+            confirmHeldStartTime = -1f;
+        }
+    }
+
     private void HandleGameEnd()
     {
         gameEndScreen.SetActive(true);
+
+        // Phone-Steuerung für den End-Screen zurücksetzen
+        phoneCalibrated = false;
+        endScreenShownTime = Time.time;
+        selectedButtonIndex = 0;
+        confirmHeldStartTime = -1f;
+        UpdateButtonSelection();
         resultTXT.text = $"You saved {GameManager.Instance.CurrentCollectibles} homies!";
         mayhemScoreEndTXT.text = $"Mayhem Score: {GameManager.Instance.GetMayhemScore()}";
 
@@ -81,10 +226,7 @@ public class UIManager : MonoBehaviour
         }
         stickerImage.gameObject.SetActive(false);
 
-        if (endStickerSprites != null && endStickerSprites.Length > 0)
-        {
-            StartCoroutine(AnimateEndStickers());
-        }
+        StartCoroutine(AnimateEndStickers());
     }
 
     private void UpdateUI()
@@ -145,7 +287,7 @@ public class UIManager : MonoBehaviour
         }
 
         // Sprites mischen, damit jedes nur einmal vorkommt
-        Sprite[] shuffled = (Sprite[])endStickerSprites.Clone();
+        Sprite[] shuffled = endStickerSprites != null ? (Sprite[])endStickerSprites.Clone() : new Sprite[0];
         for (int i = shuffled.Length - 1; i > 0; i--)
         {
             int j = Random.Range(0, i + 1);
@@ -160,6 +302,9 @@ public class UIManager : MonoBehaviour
             yield return SlapSticker(endStickerImages[i], shuffled[i], endStickerSizeMultiplier);
             yield return new WaitForSeconds(endStickerInterval);
         }
+
+        // Alle Sticker sind aufgeklebt -> Splashes auf dem End-Screen auslösen
+        EventManager.EndStickersFinished();
     }
 
     private IEnumerator SlapSticker(Image image, Sprite sprite, float sizeMultiplier)
@@ -201,7 +346,7 @@ public class UIManager : MonoBehaviour
         c.a = alpha;
         image.color = c;
     }
-    
+
     private void StartIntro()
     {
         if (introCoroutine != null)
@@ -214,7 +359,7 @@ public class UIManager : MonoBehaviour
     private IEnumerator AnimateIntroImages()
     {
         audioSource.Play();
-        
+
         foreach (Sprite sprite in introSprites)
         {
             introImage.gameObject.SetActive(true);
